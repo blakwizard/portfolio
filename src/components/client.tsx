@@ -34,10 +34,12 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("io-theme", d ? "dark" : "light");
     } catch {}
-    // Force Chrome to repaint inherited colours.
+    // Force Chrome to repaint inherited colours, then put the scroll position back.
+    const x = window.scrollX, y = window.scrollY;
     el.style.display = "none";
     void el.offsetHeight;
     el.style.display = "";
+    window.scrollTo({ left: x, top: y, behavior: "instant" });
     setDark(d);
   };
   return (
