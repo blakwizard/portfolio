@@ -141,7 +141,7 @@ export default function Home() {
         </section>
 
         <footer className="foot">
-          <p className="xs faint">Designed and built by me · Next.js on Vercel</p>
+          <p className="xs faint">© 2026 Ibraheem Olasupo</p>
           <ThemeToggle />
         </footer>
       </div>
