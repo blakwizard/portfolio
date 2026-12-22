@@ -5,6 +5,7 @@
   --fg: #0a0a0a;
   --fg-2: #737373;
   --fg-3: #a3a3a3;
+  --fg-body: #404040;
   --line: #e5e5e5;
   --media-bg: #f0f0f0;
   --accent: #2563eb;
@@ -17,6 +18,7 @@
   --fg: #fafafa;
   --fg-2: #a3a3a3;
   --fg-3: #737373;
+  --fg-body: #d4d4d4;
   --line: #262626;
   --media-bg: #171717;
   --accent: #60a5fa;
@@ -169,5 +171,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Article ---------- */
 .prose > * + * { margin-top: 20px; }
+/* Softer than the headings for long reading; literal values per theme so Chrome repaints on theme switch. */
+html:not([data-theme="dark"]) .prose p { color: #404040; }
+html[data-theme="dark"] .prose p { color: #d4d4d4; }
+.prose h2 { color: var(--fg); }
 .prose h2 { font-size: 16px; font-weight: 500; margin-top: 40px; }
 .prose h2 + p { margin-top: 8px; }
