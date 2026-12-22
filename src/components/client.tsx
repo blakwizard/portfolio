@@ -91,16 +91,25 @@ export function Accordion({ title, children, defaultOpen = false }: { title: str
 export function Toc({ items }: { items: { id: string; nav: string }[] }) {
   const [active, setActive] = useState(items[0]?.id);
   useEffect(() => {
+    // The current section is the last one whose heading has passed 40% of the viewport.
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis[0]) setActive(vis[0].target.id);
-      },
-      { rootMargin: "-20% 0px -60% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.4;
+      let cur = els[0]?.id;
+      for (const e of els) if (e.getBoundingClientRect().top <= line) cur = e.id;
+      setActive(cur);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [items]);
   return (
     <nav className="toc" aria-label="On this page">
