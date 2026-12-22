@@ -176,7 +176,7 @@ export const nairalenz: CaseStudy = {
         },
         {
           t: "media",
-          media: { src: "/media/nairalenz-pulse.webp", alt: "Money Pulse showing where it went, people, and the Left out row", aspect: 960 / 560, position: "50% 62%" },
+          media: { src: "/media/nairalenz-intro.webp", alt: "NairaLenz intro: a raw statement line cleans itself into Chidi · Rent, and a Money Pulse card fills in", aspect: 1440 / 900, position: "50% 50%" },
         },
       ],
     },
