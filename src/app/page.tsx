@@ -131,6 +131,23 @@ export default function Home() {
           })}
         </section>
 
+        {/* Explorations */}
+        <section aria-labelledby="explorations">
+          <h2 id="explorations" className="label" style={{ fontWeight: 400, paddingBottom: 20 }}>Explorations</h2>
+          <div className="marquee">
+            <div className="marquee-track">
+              {[0, 1].map((copy) =>
+                Array.from({ length: 11 }, (_, i) => (
+                  <div key={`${copy}-${i}`} className="ex-card" aria-hidden={copy === 1 ? true : undefined}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/media/explore/s${String(i + 1).padStart(2, "0")}.webp`} alt={copy === 1 ? "" : "Mobile app screen exploration"} loading="lazy" decoding="async" />
+                  </div>
+                )),
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* Elsewhere */}
         <section className="elsewhere">
           <h2 className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Elsewhere</h2>
