@@ -1,0 +1,150 @@
+import Link from "next/link";
+import { site } from "@/content/site";
+import { CopyEmail, FadeImg, ThemeToggle } from "@/components/client";
+
+const Ext = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
+  <a href={href} target="_blank" rel="noreferrer" className={className}>
+    {children} <span className="arrow arrow-ne">↗</span>
+  </a>
+);
+
+export default function Home() {
+  const { links } = site;
+  return (
+    <main className="page">
+      <div className="col stagger" style={{ display: "flex", flexDirection: "column", gap: 64 }}>
+        {/* Intro */}
+        <section className="stack" style={{ ["--gap" as string]: "24px" }}>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/avatar.webp" alt="Ibraheem Olasupo" className="avatar" style={{ marginBottom: 16 }} />
+            <h1 className="medium" style={{ fontSize: 16 }}>{site.name}</h1>
+            <p className="muted">{site.role}</p>
+          </div>
+          <p style={{ maxWidth: 560 }}>{site.intro}</p>
+          <div>
+            <p className="label">Currently</p>
+            <ul style={{ listStyle: "none", marginTop: 6 }} className="small muted">
+              {site.currently.map((c) => (
+                <li key={c}>·&nbsp; {c}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="links">
+            <a className="link-u" href={`mailto:${site.email}`}>Email</a>
+            <a className="link-u" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="link-u" href={links.x} target="_blank" rel="noreferrer">X</a>
+            <a className="link-u" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="link-u" href={links.dribbble} target="_blank" rel="noreferrer">Dribbble</a>
+            <a className="link-u" href={links.resume} target="_blank" rel="noreferrer">Resume</a>
+          </div>
+        </section>
+
+        {/* Selected work */}
+        <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+          <h2 className="label" style={{ fontWeight: 400 }}>Selected work</h2>
+          {site.work.map((w, i) => (
+            <article key={w.slug} className="card stack" style={{ ["--gap" as string]: "16px" }}>
+              <Link href={`/work/${w.slug}`} className="media" style={{ display: "block" }} aria-label={`${w.title} case study`}>
+                <FadeImg src={w.image} alt="" position="50% 0%" priority={i === 0} />
+              </Link>
+              <div className="title-row">
+                <h3 className="medium" style={{ fontSize: 16 }}>
+                  <Link href={`/work/${w.slug}`}>{w.title}</Link>
+                </h3>
+                <span className="xs mono faint">{w.meta}</span>
+              </div>
+              <p className="muted" style={{ maxWidth: 560 }}>{w.line}</p>
+              <div className="status">
+                <Link href={`/work/${w.slug}`} className="medium">
+                  Case study <span className="arrow arrow-r">→</span>
+                </Link>
+                <Ext href={w.live} className="muted">Live demo</Ext>
+                <Ext href={w.github} className="muted">GitHub</Ext>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* About */}
+        <section id="about" className="stack">
+          <h2 className="label" style={{ fontWeight: 400 }}>About</h2>
+          <div className="photos">
+            {site.about.photos.map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p} src={p} alt={i === 0 ? "Ibraheem in a grey jumper" : "Ibraheem"} loading="lazy" />
+            ))}
+          </div>
+          {site.about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <div style={{ paddingTop: 8 }}>
+            {site.about.experience.map((e) => (
+              <div key={e.company} className="row exp small">
+                <span className="years xs mono faint">{e.years}</span>
+                <span className="grow">
+                  <span className="medium">{e.company}</span> <span className="muted">{e.role}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="small muted">{site.about.outside}</p>
+        </section>
+
+        {/* Also */}
+        <section className="also">
+          <h2 className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Also</h2>
+          {site.also.map((a) => {
+            const soon = !a.href;
+            const inner = (
+              <>
+                <span className="grow">
+                  <span className={soon ? "faint medium" : "medium"}>{a.name}</span> <span className={soon ? "faint" : "muted"}>{a.text}</span>
+                </span>
+                <span className="xs mono faint">{a.meta}</span>
+              </>
+            );
+            return a.href ? (
+              <a key={a.name} href={a.href} target="_blank" rel="noreferrer" className="row small">
+                {inner}
+              </a>
+            ) : (
+              <div key={a.name} className="row small">
+                {inner}
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Elsewhere */}
+        <section className="elsewhere">
+          <h2 className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Elsewhere</h2>
+          <div className="row small">
+            <span className="grow">
+              <a href={`mailto:${site.email}`} className="medium">Email</a> <span className="muted">{site.email}</span>
+            </span>
+            <CopyEmail email={site.email} />
+          </div>
+          {[
+            ["LinkedIn", "ibraheemolasupo", links.linkedin],
+            ["X", "@Chumskiii", links.x],
+            ["GitHub", "blakwizard", links.github],
+            ["Dribbble", "ibraheemolasupo", links.dribbble],
+          ].map(([n, h, href]) => (
+            <a key={n} href={href} target="_blank" rel="noreferrer" className="row small">
+              <span className="grow">
+                <span className="medium">{n}</span> <span className="muted">{h}</span>
+              </span>
+              <span className="xs faint arrow arrow-ne">↗</span>
+            </a>
+          ))}
+        </section>
+
+        <footer className="foot">
+          <p className="xs faint">Designed and built by me · Next.js on Vercel</p>
+          <ThemeToggle />
+        </footer>
+      </div>
+    </main>
+  );
+}

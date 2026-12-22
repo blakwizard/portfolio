@@ -1,0 +1,58 @@
+import { nairalenz } from "./nairalenz";
+import { meetingToTickets } from "./meeting-to-tickets";
+
+export const caseStudies = [meetingToTickets, nairalenz];
+
+export const site = {
+  name: "Ibraheem Olasupo",
+  role: "Product designer",
+  intro:
+    "I design and build products for AI and SaaS teams. Lately I’ve been designing end to end, from the problem to a working demo you can click through.",
+  currently: ["Designing and running product at Ymir Labs AS (now Orizon AS)", "Building the Micro-interactions Lab"],
+  email: "olasupoibrahim46@gmail.com",
+  links: {
+    linkedin: "https://www.linkedin.com/in/ibraheemolasupo/",
+    x: "https://x.com/Chumskiii",
+    github: "https://github.com/blakwizard",
+    dribbble: "https://dribbble.com/ibraheemolasupo",
+    resume: "https://drive.google.com/file/d/1LhaZGSLkQxFuhg1iaM-MpavAQjntFIqn/view?usp=sharing",
+  },
+  work: [
+    {
+      slug: "meeting-to-tickets",
+      title: "Meeting to Tickets",
+      meta: "2026 · Exploration",
+      line: "Turns client calls into tickets for Linear, with the unclear parts flagged for review before anything is sent.",
+      image: "/media/mtt-review.webp",
+      live: "https://meeting-to-tickets.vercel.app",
+      github: "https://github.com/blakwizard/meeting-to-tickets",
+    },
+    {
+      slug: "nairalenz",
+      title: "NairaLenz",
+      meta: "2026 · Exploration",
+      line: "Reads a Nigerian bank statement, takes out money that only moved between your own accounts, and shows where your naira really went.",
+      image: "/media/nairalenz-intro.webp",
+      live: "https://nairalenz.vercel.app",
+      github: "https://github.com/blakwizard/nairalenz",
+    },
+  ],
+  about: {
+    photos: ["/media/photo-1.webp", "/media/photo-2.webp", "/media/photo-3.webp", "/media/photo-4.webp"],
+    paragraphs: [
+      "I came to design through front-end development in 2019. I studied product design alongside a Computer Science degree at the University of Ilorin, Nigeria, and graduated with First Class Honours. I freelanced for startups along the way, and moved into full-time product design in my final year.",
+      "Today I work across design and product. I shape the problem, design the flow, and build a demo I can test. AI helps me move faster at every step, from tickets to prototypes.",
+    ],
+    experience: [
+      { years: "2024 – now", company: "Ymir Labs AS (now Orizon AS)", role: "Product design and product · Contract, remote" },
+      { years: "2025", company: "Opendashboard", role: "Product designer · Contract, remote" },
+      { years: "2022 – 2024", company: "KodeDict", role: "Product designer · Contract, remote" },
+    ],
+    outside: "Outside work: manhwa, anime, the gym, and phone photography.",
+  },
+  also: [
+    { name: "Micro-interactions Lab", text: "Interactions for AI and SaaS products, designed and built", meta: "Live ↗", href: "https://micro-interactions-lab.vercel.app" },
+    { name: "Price Tracker", text: "Chrome extension with real users, v2 in progress", meta: "Soon" },
+    { name: "Opendashboard", text: "Case study being rewritten", meta: "Soon" },
+  ],
+};
