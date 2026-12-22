@@ -24,21 +24,22 @@ export default function Home() {
           <p style={{ maxWidth: 560 }}>{site.intro}</p>
           <div>
             <p className="label">Currently</p>
-            <ul style={{ listStyle: "none", marginTop: 6 }} className="small muted">
+            <ul style={{ listStyle: "none", marginTop: 8, display: "grid", gap: 8 }} className="small muted">
               {site.currently.map((c) => {
-                const i = c.indexOf(site.company.name);
+                const l = site.currentlyLinks.find((x) => c.includes(x.name));
+                const i = l ? c.indexOf(l.name) : -1;
                 return (
                   <li key={c}>
                     ·&nbsp;{" "}
-                    {i < 0 ? (
+                    {!l ? (
                       c
                     ) : (
                       <>
                         {c.slice(0, i)}
-                        <a href={site.company.href} target="_blank" rel="noreferrer" className="link-u" style={{ color: "var(--fg)" }}>
-                          {site.company.name}
+                        <a href={l.href} target="_blank" rel="noreferrer" className="link-u" style={{ color: "var(--fg)" }}>
+                          {l.name}
                         </a>
-                        {c.slice(i + site.company.name.length)}
+                        {c.slice(i + l.name.length)}
                       </>
                     )}
                   </li>
