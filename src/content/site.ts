@@ -56,5 +56,6 @@ export const site = {
     { name: "Micro-interactions Lab", text: "Interactions for AI and SaaS products, designed and built", meta: "Live ↗", href: "https://micro-interactions-lab.vercel.app" },
     { name: "Price Tracker", text: "Chrome extension with real users, v2 in progress", meta: "Soon" },
     { name: "Opendashboard", text: "Case study being rewritten", meta: "Soon" },
+    { name: "What Fashion Designers Taught Me About Product Design", text: "Writing", meta: "Aug 2026", href: "/writing/what-fashion-designers-taught-me-about-product-design" },
   ],
 };

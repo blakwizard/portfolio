@@ -104,7 +104,11 @@ export default function Home() {
                 <span className="xs mono faint">{a.meta}</span>
               </>
             );
-            return a.href ? (
+            return a.href?.startsWith("/") ? (
+              <Link key={a.name} href={a.href} className="row small">
+                {inner}
+              </Link>
+            ) : a.href ? (
               <a key={a.name} href={a.href} target="_blank" rel="noreferrer" className="row small">
                 {inner}
               </a>
