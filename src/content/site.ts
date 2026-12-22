@@ -9,6 +9,7 @@ export const site = {
   intro:
     "I design and build products for AI and SaaS teams. Lately I’ve been designing end to end, from the problem to a working demo you can click through.",
   currently: ["Designing and running product at Ymir Labs AS (now Orizon AS)", "Building the Micro-interactions Lab"],
+  company: { name: "Ymir Labs AS (now Orizon AS)", href: "https://www.linkedin.com/company/ymirlabsstartupstudio/" },
   email: "olasupoibrahim46@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/ibraheemolasupo/",

@@ -25,9 +25,25 @@ export default function Home() {
           <div>
             <p className="label">Currently</p>
             <ul style={{ listStyle: "none", marginTop: 6 }} className="small muted">
-              {site.currently.map((c) => (
-                <li key={c}>·&nbsp; {c}</li>
-              ))}
+              {site.currently.map((c) => {
+                const i = c.indexOf(site.company.name);
+                return (
+                  <li key={c}>
+                    ·&nbsp;{" "}
+                    {i < 0 ? (
+                      c
+                    ) : (
+                      <>
+                        {c.slice(0, i)}
+                        <a href={site.company.href} target="_blank" rel="noreferrer" className="link-u" style={{ color: "var(--fg)" }}>
+                          {site.company.name}
+                        </a>
+                        {c.slice(i + site.company.name.length)}
+                      </>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div className="links">
@@ -83,7 +99,14 @@ export default function Home() {
               <div key={e.company} className="row exp small">
                 <span className="years xs mono faint">{e.years}</span>
                 <span className="grow">
-                  <span className="medium">{e.company}</span> <span className="muted">{e.role}</span>
+                  {e.company === site.company.name ? (
+                    <a href={site.company.href} target="_blank" rel="noreferrer" className="medium link-u">
+                      {e.company}
+                    </a>
+                  ) : (
+                    <span className="medium">{e.company}</span>
+                  )}{" "}
+                  <span className="muted">{e.role}</span>
                 </span>
               </div>
             ))}
