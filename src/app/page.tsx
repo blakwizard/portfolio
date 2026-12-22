@@ -2,12 +2,6 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { AutoVideo, CopyEmail, ThemeToggle } from "@/components/client";
 
-const Ext = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
-  <a href={href} target="_blank" rel="noreferrer" className={className}>
-    {children} <span className="arrow arrow-ne">↗</span>
-  </a>
-);
-
 export default function Home() {
   const { links } = site;
   return (
@@ -72,13 +66,6 @@ export default function Home() {
                 <span className="xs mono faint">{w.meta}</span>
               </div>
               <p className="muted" style={{ maxWidth: 560 }}>{w.line}</p>
-              <div className="status">
-                <Link href={`/work/${w.slug}`} className="medium">
-                  Case study <span className="arrow arrow-r">→</span>
-                </Link>
-                <Ext href={w.live} className="muted">Live demo</Ext>
-                <Ext href={w.github} className="muted">GitHub</Ext>
-              </div>
             </article>
           ))}
         </section>
