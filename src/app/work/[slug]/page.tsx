@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies } from "@/content/site";
 import type { Block, Media } from "@/content/types";
-import { Accordion, FadeImg, ThemeToggle, Toc } from "@/components/client";
+import { Accordion, AutoVideo, FadeImg, ThemeToggle, Toc } from "@/components/client";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,7 +20,7 @@ function MediaBox({ m, priority }: { m: Media; priority?: boolean }) {
   return (
     <figure>
       <div className="media" style={{ aspectRatio: String(m.aspect ?? 16 / 10) }}>
-        <FadeImg src={m.src} alt={m.alt} position={m.position ?? "50% 0%"} priority={priority} />
+        {m.video ? <AutoVideo src={m.video} poster={m.src} label={m.alt} /> : <FadeImg src={m.src} alt={m.alt} position={m.position ?? "50% 0%"} priority={priority} />}
       </div>
       {m.caption && <figcaption className="xs faint" style={{ marginTop: 8 }}>{m.caption}</figcaption>}
     </figure>

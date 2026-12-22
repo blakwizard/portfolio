@@ -8,7 +8,7 @@ export const nairalenz: CaseStudy = {
   meta: { role: "Product design, front-end build", timeline: "1 week · Dec 2026", type: "Self-initiated" },
   live: "https://nairalenz.vercel.app",
   github: "https://github.com/blakwizard/nairalenz",
-  hero: { src: "/media/nairalenz-intro.webp", alt: "NairaLenz intro screen: See where your naira really went", aspect: 1440 / 900 },
+  hero: { src: "/media/nl-flow-poster.webp", video: "/media/nl-flow.mp4", alt: "Trying a demo statement: unlock with the password, read every line, then the statement is deleted", aspect: 16 / 10 },
   tryIt: "Everything above works in the live demo, on two made-up statements. Nothing real is uploaded.",
   next: { title: "Meeting to Tickets", slug: "meeting-to-tickets" },
   sections: [
@@ -191,12 +191,12 @@ export const nairalenz: CaseStudy = {
             {
               title: "Clarify the unclear",
               text: "One question per person, with the raw lines behind it. One tap labels the group, with undo, skip and remember for next time.",
-              media: { src: "/media/nairalenz-clarify.webp", alt: "Clarify screen asking about money passed on from Emeka to Samuel", aspect: 1440 / 900 },
+              media: { src: "/media/nl-clarify-poster.webp", video: "/media/nl-clarify.mp4", alt: "Answering five questions as the picture goes from 0% to 100% clear", aspect: 16 / 10 },
             },
             {
               title: "Money Pulse",
               text: "Money in and out, what’s left over, where it went, the people you pay, the small charges and the payday curve.",
-              media: { src: "/media/nairalenz-pulse.webp", alt: "Money Pulse overview", aspect: 1440 / 900, position: "50% 0%" },
+              media: { src: "/media/nl-pulse-poster.webp", video: "/media/nl-pulse.mp4", alt: "Switching months on the Money Pulse, then drilling into Food delivery and one Chowdeck payment", aspect: 16 / 10 },
             },
             { title: "Upload and unlock", text: "PDF, Excel or CSV from nine Nigerian banks and fintechs. Locked PDFs open with the bank’s password, used once and never saved." },
             { title: "Reading, step by step", text: "Real counts at every step and a live feed of lines being cleaned. It ends with the statement deleted." },

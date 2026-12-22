@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { CopyEmail, FadeImg, ThemeToggle } from "@/components/client";
+import { AutoVideo, CopyEmail, ThemeToggle } from "@/components/client";
 
 const Ext = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" className={className}>
@@ -43,10 +43,10 @@ export default function Home() {
         {/* Selected work */}
         <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
           <h2 className="label" style={{ fontWeight: 400 }}>Selected work</h2>
-          {site.work.map((w, i) => (
+          {site.work.map((w) => (
             <article key={w.slug} className="card stack" style={{ ["--gap" as string]: "16px" }}>
               <Link href={`/work/${w.slug}`} className="media" style={{ display: "block" }} aria-label={`${w.title} case study`}>
-                <FadeImg src={w.image} alt="" position="50% 0%" priority={i === 0} />
+                <AutoVideo src={w.video} poster={w.image} label={`${w.title} demo`} />
               </Link>
               <div className="title-row">
                 <h3 className="medium" style={{ fontSize: 16 }}>

@@ -1,6 +1,8 @@
 export type Media = {
   src: string;
   alt: string;
+  /** looping MP4; src is then the poster */
+  video?: string;
   /** width / height of the visible crop */
   aspect?: number;
   /** CSS object-position, e.g. "50% 45%" */
