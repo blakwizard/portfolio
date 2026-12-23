@@ -15,7 +15,7 @@ export const site = {
     { name: "Ymir Labs AS (now Orizon AS)", href: "https://www.linkedin.com/company/ymirlabsstartupstudio/home/" },
     { name: "Micro-interactions Lab", href: "https://micro-interactions-lab.vercel.app" },
   ],
-  email: "olasupoibrahim46@gmail.com",
+  email: "hello@ibraheemolasupo.com",
   links: {
     linkedin: "https://www.linkedin.com/in/ibraheemolasupo/",
     x: "https://x.com/Chumskiii",
