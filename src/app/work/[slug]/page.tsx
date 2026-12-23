@@ -184,7 +184,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <div>
               <dt>Links</dt>
               <dd style={{ display: "flex", gap: 12 }}>
-                <a href={cs.live} target="_blank" rel="noreferrer">Live demo <span className="arrow arrow-ne">↗</span></a>
+                <a href={cs.live} target="_blank" rel="noreferrer">{cs.liveLabel ?? "Live demo"} <span className="arrow arrow-ne">↗</span></a>
                 <a href={cs.github} target="_blank" rel="noreferrer">GitHub <span className="arrow arrow-ne">↗</span></a>
               </dd>
             </div>
@@ -209,7 +209,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="label">Try it</p>
           <p className="muted">{cs.tryIt}</p>
           <div className="status">
-            <a href={cs.live} target="_blank" rel="noreferrer" className="medium">Open the live demo <span className="arrow arrow-ne">↗</span></a>
+            <a href={cs.live} target="_blank" rel="noreferrer" className="medium">{cs.liveCta ?? "Open the live demo"} <span className="arrow arrow-ne">↗</span></a>
             <a href={cs.github} target="_blank" rel="noreferrer" className="medium">View on GitHub <span className="arrow arrow-ne">↗</span></a>
           </div>
           {cs.next && (

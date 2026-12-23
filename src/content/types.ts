@@ -38,6 +38,9 @@ export type CaseStudy = {
   pitch: string;
   meta: { role: string; timeline: string; type: string };
   live: string;
+  /** link text when the project isn't a demo, e.g. a store listing */
+  liveLabel?: string;
+  liveCta?: string;
   github: string;
   hero: Media;
   sections: Section[];

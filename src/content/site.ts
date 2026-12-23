@@ -1,7 +1,8 @@
 import { nairalenz } from "./nairalenz";
+import { priceTracker } from "./price-tracker";
 import { meetingToTickets } from "./meeting-to-tickets";
 
-export const caseStudies = [meetingToTickets, nairalenz];
+export const caseStudies = [priceTracker, meetingToTickets, nairalenz];
 
 export const site = {
   name: "Ibraheem Olasupo",
@@ -24,6 +25,16 @@ export const site = {
     resume: "https://drive.google.com/file/d/1LhaZGSLkQxFuhg1iaM-MpavAQjntFIqn/view?usp=sharing",
   },
   work: [
+    {
+      slug: "price-history-tracker",
+      title: "Price History Tracker",
+      meta: "2026 · Live product",
+      line: "A Chrome extension that watches a product’s price and tells you if today is a good time to buy.",
+      image: "/media/pt-hero-poster.webp",
+      video: "/media/pt-hero.mp4",
+      live: "https://chromewebstore.google.com/detail/ffknacoblceabnceedmmedgmelimpneg",
+      github: "https://github.com/blakwizard/price-history-tracker",
+    },
     {
       slug: "meeting-to-tickets",
       title: "Meeting to Tickets",
@@ -65,7 +76,6 @@ export const site = {
   ],
   also: [
     { name: "Micro-interactions Lab", text: "Interactions for AI and SaaS products, designed and built", meta: "Live ↗", href: "https://micro-interactions-lab.vercel.app" },
-    { name: "Price Tracker", text: "Chrome extension with real users, v2 in progress", meta: "Soon" },
     { name: "Opendashboard", text: "Case study being rewritten", meta: "Soon" },
     { name: "What Fashion Designers Taught Me About Product Design", text: "Writing", meta: "Aug 2026", href: "/writing/what-fashion-designers-taught-me-about-product-design" },
   ],
