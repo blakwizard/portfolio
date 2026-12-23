@@ -58,6 +58,11 @@ export const site = {
     ],
     outside: "Outside work: manhwa, anime, the gym, and phone photography.",
   },
+  explorations: [
+    { name: "Grift AI", text: "Landing page for an AI assistant for support teams", href: "https://grift-ai.framer.website/" },
+    { name: "BinGo Recycling", text: "Site for a doorstep pickup service for reusable household items", href: "https://bingo-recycling.framer.website/" },
+    { name: "Alex Morgan", text: "Portfolio for a design engineer", href: "https://alex-folio.framer.website/" },
+  ],
   also: [
     { name: "Micro-interactions Lab", text: "Interactions for AI and SaaS products, designed and built", meta: "Live ↗", href: "https://micro-interactions-lab.vercel.app" },
     { name: "Price Tracker", text: "Chrome extension with real users, v2 in progress", meta: "Soon" },

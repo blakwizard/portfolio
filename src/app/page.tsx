@@ -133,7 +133,19 @@ export default function Home() {
 
         {/* Explorations */}
         <section aria-labelledby="explorations">
-          <h2 id="explorations" className="label" style={{ fontWeight: 400, paddingBottom: 20 }}>Explorations</h2>
+          <h2 id="explorations" className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Explorations</h2>
+          <div style={{ marginBottom: 48 }}>
+            {site.explorations.map((e) => (
+              <a key={e.name} href={e.href} target="_blank" rel="noreferrer" className="row small">
+                <span className="grow">
+                  <span className="medium">{e.name}</span> <span className="muted">{e.text}</span>
+                </span>
+                <span className="xs mono faint">
+                  Framer <span className="arrow arrow-ne">↗</span>
+                </span>
+              </a>
+            ))}
+          </div>
           <div className="marquee">
             <div className="marquee-track">
               {[0, 1].map((copy) =>
