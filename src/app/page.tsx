@@ -70,6 +70,35 @@ export default function Home() {
           ))}
         </section>
 
+        {/* Also */}
+        <section className="also">
+          <h2 className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Also</h2>
+          {site.also.map((a) => {
+            const soon = !a.href;
+            const inner = (
+              <>
+                <span className="grow">
+                  <span className={soon ? "faint medium" : "medium"}>{a.name}</span> <span className={soon ? "faint" : "muted"}>{a.text}</span>
+                </span>
+                <span className="xs mono faint">{a.meta}</span>
+              </>
+            );
+            return a.href?.startsWith("/") ? (
+              <Link key={a.name} href={a.href} className="row small">
+                {inner}
+              </Link>
+            ) : a.href ? (
+              <a key={a.name} href={a.href} target="_blank" rel="noreferrer" className="row small">
+                {inner}
+              </a>
+            ) : (
+              <div key={a.name} className="row small">
+                {inner}
+              </div>
+            );
+          })}
+        </section>
+
         {/* About */}
         <section id="about" className="stack">
           <h2 className="label" style={{ fontWeight: 400 }}>About</h2>
@@ -100,35 +129,6 @@ export default function Home() {
             ))}
           </div>
           <p className="small muted">{site.about.outside}</p>
-        </section>
-
-        {/* Also */}
-        <section className="also">
-          <h2 className="label" style={{ fontWeight: 400, paddingBottom: 12 }}>Also</h2>
-          {site.also.map((a) => {
-            const soon = !a.href;
-            const inner = (
-              <>
-                <span className="grow">
-                  <span className={soon ? "faint medium" : "medium"}>{a.name}</span> <span className={soon ? "faint" : "muted"}>{a.text}</span>
-                </span>
-                <span className="xs mono faint">{a.meta}</span>
-              </>
-            );
-            return a.href?.startsWith("/") ? (
-              <Link key={a.name} href={a.href} className="row small">
-                {inner}
-              </Link>
-            ) : a.href ? (
-              <a key={a.name} href={a.href} target="_blank" rel="noreferrer" className="row small">
-                {inner}
-              </a>
-            ) : (
-              <div key={a.name} className="row small">
-                {inner}
-              </div>
-            );
-          })}
         </section>
 
         {/* Explorations */}
