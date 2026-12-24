@@ -20,7 +20,7 @@ function MediaBox({ m, priority }: { m: Media; priority?: boolean }) {
   return (
     <figure>
       <div className="media" style={{ aspectRatio: String(m.aspect ?? 16 / 10) }}>
-        {m.video ? <AutoVideo src={m.video} poster={m.src} label={m.alt} /> : <FadeImg src={m.src} alt={m.alt} position={m.position ?? "50% 0%"} priority={priority} />}
+        {m.video ? <AutoVideo src={m.video} poster={m.src} label={m.alt} /> : <FadeImg src={m.src} srcSet={m.srcSet} sizes="(min-width: 960px) 920px, calc(100vw - 40px)" alt={m.alt} position={m.position ?? "50% 0%"} priority={priority} />}
       </div>
       {m.caption && <figcaption className="xs faint" style={{ marginTop: 8 }}>{m.caption}</figcaption>}
     </figure>

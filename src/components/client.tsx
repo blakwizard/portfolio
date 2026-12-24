@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Image that fades in once loaded. */
-export function FadeImg({ src, alt, position, priority }: { src: string; alt: string; position?: string; priority?: boolean }) {
+export function FadeImg({ src, srcSet, sizes, alt, position, priority }: { src: string; srcSet?: string; sizes?: string; alt: string; position?: string; priority?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -13,6 +13,8 @@ export function FadeImg({ src, alt, position, priority }: { src: string; alt: st
     // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       src={src}
       alt={alt}
       loading={priority ? "eager" : "lazy"}

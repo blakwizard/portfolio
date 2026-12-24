@@ -1,5 +1,11 @@
 import type { CaseStudy } from "./types";
 
+/** Lossless exports from Figma at 1x, 2x and 3x of the 920px media width. */
+const shot = (name: string) => ({
+  src: `/media/od-${name}-1840.webp`,
+  srcSet: [920, 1840, 2760].map((w) => `/media/od-${name}-${w}.webp ${w}w`).join(", "),
+});
+
 const wide = 960 / 560;
 const screen = 960 / 683;
 
@@ -12,7 +18,7 @@ export const opendashboard: CaseStudy = {
   live: "https://opendashboard.app/auth/sign-in",
   liveLabel: "Sign-in page",
   liveCta: "Open the sign-in page",
-  hero: { src: "/media/od-hero.webp", alt: "A Catchup session with sources on the left, a summary in the middle and a podcast episode playing on the right", aspect: wide },
+  hero: { ...shot("hero"), alt: "A Catchup session with sources on the left, a summary in the middle and a podcast episode playing on the right", aspect: wide },
   endLabel: "See the product",
   tryIt: "Opendashboard needs an account, so the link opens its sign-in page. The names and content in the screens above are sample data.",
   next: { title: "Price History Tracker", slug: "price-history-tracker" },
@@ -51,7 +57,7 @@ export const opendashboard: CaseStudy = {
               decision: "I rebuilt those components in Figma first, then designed every new feature from the same set.",
               tradeoff: "I gave up the chance to introduce a new look. The new screens are as plain as the old ones.",
               principle: "A new feature should look like it was always there.",
-              media: [{ src: "/media/od-system.webp", alt: "Colour, type and spacing sheets from the Figma file", aspect: 1920 / 1060, caption: "Colour, type and spacing, from the product’s first Figma file" }],
+              media: [{ ...shot("system"), alt: "Colour, type and spacing sheets from the Figma file", aspect: 3840 / 2120, caption: "Colour, type and spacing, from the product’s first Figma file" }],
             },
             {
               title: "Make the assistant part of the workspace",
@@ -60,8 +66,8 @@ export const opendashboard: CaseStudy = {
               tradeoff: "Three columns need room, so the workspace menu folds away while a session is open.",
               principle: "Borrow the layout people know. Keep the product they’re in.",
               media: [
-                { src: "/media/od-tabs.webp", alt: "The Assistant page inside the workspace, with Chats and Catchup as two tabs", aspect: screen, caption: "Chats and Catchup, behind one Assistant link" },
-                { src: "/media/od-session.webp", alt: "A new Catchup session with sources, chat and studio in three columns", aspect: wide, caption: "Inside a session: sources, chat and studio" },
+                { ...shot("tabs"), alt: "The Assistant page inside the workspace, with Chats and Catchup as two tabs", aspect: screen, caption: "Chats and Catchup, behind one Assistant link" },
+                { ...shot("session"), alt: "A new Catchup session with sources, chat and studio in three columns", aspect: wide, caption: "Inside a session: sources, chat and studio" },
               ],
             },
             {
@@ -70,7 +76,7 @@ export const opendashboard: CaseStudy = {
               decision: "I came up with a small player that follows you across the workspace. It shows the title, the progress, pause and close, and stays until you close it. I presented the idea and the client liked it.",
               tradeoff: "It covers a corner of every page while it plays.",
               principle: "Listening should fit around the work.",
-              media: [{ src: "/media/od-player.webp", alt: "The email settings page with a small player in the bottom corner, still playing a Catchup episode", aspect: screen, caption: "The episode keeps playing while you work in Settings" }],
+              media: [{ ...shot("player"), alt: "The email settings page with a small player in the bottom corner, still playing a Catchup episode", aspect: screen, caption: "The episode keeps playing while you work in Settings" }],
             },
             {
               title: "Turn tables into cards on mobile",
@@ -78,7 +84,7 @@ export const opendashboard: CaseStudy = {
               decision: "On mobile, each row becomes a card. A note shows its title, summary, database, author and last edit without scrolling sideways.",
               tradeoff: "You see fewer records at once, and comparing one column across many rows is harder.",
               principle: "On a small screen, one readable record beats ten cut-off ones.",
-              media: [{ src: "/media/od-notes.webp", alt: "The same two notes shown as table rows on desktop and as cards on mobile", aspect: 960 / 607, caption: "The same notes, on desktop and on mobile" }],
+              media: [{ ...shot("notes"), alt: "The same two notes shown as table rows on desktop and as cards on mobile", aspect: 960 / 607, caption: "The same notes, on desktop and on mobile" }],
             },
           ],
         },
@@ -95,32 +101,32 @@ export const opendashboard: CaseStudy = {
             {
               title: "Chat with your team in the room",
               text: "Mention a teammate or the assistant in the same conversation, and choose which sources and tools the AI can use.",
-              media: { src: "/media/od-chat.webp", alt: "Typing @ in a chat opens a list with the AI assistant and the four people in it", aspect: screen },
+              media: { ...shot("chat"), alt: "Typing @ in a chat opens a list with the AI assistant and the four people in it", aspect: screen },
             },
             {
               title: "Job",
               text: "For longer research. The summary, the steps the AI took and the sources it read sit in three tabs, so you can check the work and stop it at any point.",
-              media: { src: "/media/od-job.webp", alt: "The Executions tab of a job, listing each search and each page the AI read", aspect: screen },
+              media: { ...shot("job"), alt: "The Executions tab of a job, listing each search and each page the AI read", aspect: screen },
             },
             {
               title: "Talk to the podcast",
               text: "Interactive mode lets you ask the AI hosts a question out loud.",
-              media: { src: "/media/od-talk.webp", alt: "Interactive mode, with the episode’s waveform and a Stop speaking button", aspect: wide },
+              media: { ...shot("talk"), alt: "Interactive mode, with the episode’s waveform and a Stop speaking button", aspect: wide },
             },
             {
               title: "Publish it",
               text: "Choose which episodes are public and which stay private, then share them on one page.",
-              media: { src: "/media/od-publish.webp", alt: "The Publish Studio window, with a public or private switch for each episode", aspect: wide },
+              media: { ...shot("publish"), alt: "The Publish Studio window, with a public or private switch for each episode", aspect: wide },
             },
             {
               title: "Go live",
               text: "Host a session that guests can join from a link, even without an account. They can listen, chat and raise a hand to speak.",
-              media: { src: "/media/od-live.webp", alt: "A live session seen by a guest, with the host and nine guests listed", aspect: 960 / 613 },
+              media: { ...shot("live"), alt: "A live session seen by a guest, with the host and nine guests listed", aspect: 960 / 613 },
             },
             {
               title: "Email sequences",
               text: "Turn one email into a campaign, add follow-ups, and set how long to wait between them.",
-              media: { src: "/media/od-email.webp", alt: "Three scheduled emails in a column, with a one-day wait and a three-day wait between them", aspect: screen },
+              media: { ...shot("email"), alt: "Three scheduled emails in a column, with a one-day wait and a three-day wait between them", aspect: screen },
             },
             { title: "Search", text: "Everything in the workspace, with a tab for each type of content." },
             { title: "Lead generation", text: "Find people and companies, filter them, and save the search." },

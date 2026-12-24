@@ -1,6 +1,8 @@
 export type Media = {
   src: string;
   alt: string;
+  /** sharper versions for bigger or denser screens; the browser picks one */
+  srcSet?: string;
   /** looping MP4; src is then the poster */
   video?: string;
   /** width / height of the visible crop */

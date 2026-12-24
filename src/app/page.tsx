@@ -57,7 +57,7 @@ export default function Home() {
           {site.work.map((w) => (
             <article key={w.slug} className="card stack" style={{ ["--gap" as string]: "16px" }}>
               <Link href={`/work/${w.slug}`} className="media" style={{ display: "block" }} aria-label={`${w.title} case study`}>
-                {w.video ? <AutoVideo src={w.video} poster={w.image} label={`${w.title} demo`} /> : <FadeImg src={w.image} alt="" position="50% 0%" />}
+                {w.video ? <AutoVideo src={w.video} poster={w.image} label={`${w.title} demo`} /> : <FadeImg src={w.image} srcSet={w.imageSet} sizes="(min-width: 680px) 640px, calc(100vw - 40px)" alt="" position="50% 0%" />}
               </Link>
               <div className="title-row">
                 <h3 className="medium" style={{ fontSize: 16 }}>
