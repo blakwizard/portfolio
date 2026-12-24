@@ -136,7 +136,8 @@ export const priceTracker: CaseStudy = {
       eyebrow: "Shipping it",
       blocks: [
         { t: "p", text: "Google rejected my first submission of version 2 within minutes. I had listed all eight store names in one sentence, and their rules count that as keyword spam. I rewrote the listing and sent it back the same evening." },
-        // Add once approved: "Version 2 went live on the Chrome Web Store on DATE."
+        { t: "p", text: "Version 2 went live on the Chrome Web Store the next day, 24 December 2026. I had left version 1 on my own laptop with two products in it. Both came through the update, and a fridge that version 1 had saved with a store banner as its photo got its real picture." },
+        { t: "principle", text: "An update isn’t done until it works for someone who already had the old one." },
       ],
     },
     {
