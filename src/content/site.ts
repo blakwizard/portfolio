@@ -1,8 +1,9 @@
 import { nairalenz } from "./nairalenz";
 import { priceTracker } from "./price-tracker";
 import { meetingToTickets } from "./meeting-to-tickets";
+import { opendashboard } from "./opendashboard";
 
-export const caseStudies = [priceTracker, meetingToTickets, nairalenz];
+export const caseStudies = [priceTracker, meetingToTickets, nairalenz, opendashboard];
 
 export const site = {
   name: "Ibraheem Olasupo",
@@ -55,6 +56,14 @@ export const site = {
       live: "https://nairalenz.vercel.app",
       github: "https://github.com/blakwizard/nairalenz",
     },
+    {
+      slug: "opendashboard",
+      title: "Opendashboard",
+      meta: "2025 · Client work",
+      line: "An AI assistant, a mobile version and new features for a live workspace, designed to look like they were always there.",
+      image: "/media/od-card.webp",
+      live: "https://opendashboard.app/auth/sign-in",
+    },
   ],
   about: {
     photos: ["/media/photo-1.webp", "/media/photo-2.webp", "/media/photo-3.webp", "/media/photo-4.webp"],
@@ -76,7 +85,6 @@ export const site = {
   ],
   also: [
     { name: "Micro-interactions Lab", text: "Interactions for AI and SaaS products, designed and built", meta: "Live ↗", href: "https://micro-interactions-lab.vercel.app" },
-    { name: "Opendashboard", text: "Case study being rewritten", meta: "Soon" },
     { name: "What Fashion Designers Taught Me About Product Design", text: "Writing", meta: "Aug 2026", href: "/writing/what-fashion-designers-taught-me-about-product-design" },
   ],
 };

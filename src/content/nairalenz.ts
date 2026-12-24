@@ -10,7 +10,7 @@ export const nairalenz: CaseStudy = {
   github: "https://github.com/blakwizard/nairalenz",
   hero: { src: "/media/nl-flow-poster.webp", video: "/media/nl-flow.mp4", alt: "Trying a demo statement: unlock with the password, read every line, then the statement is deleted", aspect: 16 / 10 },
   tryIt: "Everything above works in the live demo, on two made-up statements. Nothing real is uploaded.",
-  next: { title: "Meeting to Tickets", slug: "meeting-to-tickets" },
+  next: { title: "Opendashboard", slug: "opendashboard" },
   sections: [
     {
       id: "overview",

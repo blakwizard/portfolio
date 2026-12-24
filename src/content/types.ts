@@ -16,6 +16,8 @@ export type Decision = {
   decision: string;
   tradeoff: string;
   principle: string;
+  /** when any decision has screens, they all show open, with the screens under the text */
+  media?: Media[];
 };
 
 export type Block =
@@ -41,9 +43,12 @@ export type CaseStudy = {
   /** link text when the project isn't a demo, e.g. a store listing */
   liveLabel?: string;
   liveCta?: string;
-  github: string;
+  /** left out for client work */
+  github?: string;
   hero: Media;
   sections: Section[];
+  /** heading of the last block, "Try it" by default */
+  endLabel?: string;
   tryIt: string;
   next?: { title: string; slug: string };
 };

@@ -52,9 +52,9 @@ function DecisionBody({ d }: { d: { context: string; decision: string; tradeoff:
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case "p":
-      return <p className={`col${b.muted ? " muted" : ""}`}>{b.text}</p>;
+      return <p className={`col${b.muted ? " muted" : ""}`} style={{ width: "100%" }}>{b.text}</p>;
     case "principle":
-      return <p className="col principle">{b.text}</p>;
+      return <p className="col principle" style={{ width: "100%" }}>{b.text}</p>;
     case "list":
       return (
         <ul className="col problem-list">
@@ -92,6 +92,21 @@ function BlockView({ b }: { b: Block }) {
         </ol>
       );
     case "decisions": {
+      if (b.items.some((d) => d.media)) {
+        return (
+          <div style={{ display: "grid", gap: 72 }}>
+            {b.items.map((d) => (
+              <div key={d.title} style={{ display: "grid", gap: 32 }}>
+                <div className="col" style={{ width: "100%", borderTop: "1px solid var(--line)", paddingTop: 24, display: "grid", gap: 16 }}>
+                  <h3 style={{ fontSize: 20, lineHeight: 1.4, fontWeight: 500 }}>{d.title}</h3>
+                  <DecisionBody d={d} />
+                </div>
+                {d.media?.map((m) => <MediaBox key={m.src} m={m} />)}
+              </div>
+            ))}
+          </div>
+        );
+      }
       const [first, ...rest] = b.items;
       return (
         <div className="col" style={{ display: "grid", gap: 40 }}>
@@ -185,7 +200,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <dt>Links</dt>
               <dd style={{ display: "flex", gap: 12 }}>
                 <a href={cs.live} target="_blank" rel="noreferrer">{cs.liveLabel ?? "Live demo"} <span className="arrow arrow-ne">↗</span></a>
-                <a href={cs.github} target="_blank" rel="noreferrer">GitHub <span className="arrow arrow-ne">↗</span></a>
+                {cs.github && <a href={cs.github} target="_blank" rel="noreferrer">GitHub <span className="arrow arrow-ne">↗</span></a>}
               </dd>
             </div>
           </dl>
@@ -206,11 +221,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         ))}
 
         <section className="col" style={{ width: "100%", borderTop: "1px solid var(--line)", paddingTop: 32, display: "grid", gap: 16 }}>
-          <p className="label">Try it</p>
+          <p className="label">{cs.endLabel ?? "Try it"}</p>
           <p className="muted">{cs.tryIt}</p>
           <div className="status">
             <a href={cs.live} target="_blank" rel="noreferrer" className="medium">{cs.liveCta ?? "Open the live demo"} <span className="arrow arrow-ne">↗</span></a>
-            <a href={cs.github} target="_blank" rel="noreferrer" className="medium">View on GitHub <span className="arrow arrow-ne">↗</span></a>
+            {cs.github && <a href={cs.github} target="_blank" rel="noreferrer" className="medium">View on GitHub <span className="arrow arrow-ne">↗</span></a>}
           </div>
           {cs.next && (
             <div className="next">
