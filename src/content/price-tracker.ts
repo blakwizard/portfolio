@@ -5,7 +5,7 @@ export const priceTracker: CaseStudy = {
   title: "Price History Tracker",
   eyebrow: "Chrome extension · Version 2 · Dec 2026",
   pitch: "Is this a good price, or should you wait?",
-  meta: { role: "Product design and build (solo, with AI)", timeline: "v1 Nov to Dec 2025 · v2 Dec 2026", type: "Live product, 83 weekly users on version 1" },
+  meta: { role: "Product design and build (solo, with Claude)", timeline: "v1 Nov to Dec 2025 · v2 Dec 2026", type: "Live product, 83 weekly users on version 1" },
   live: "https://chromewebstore.google.com/detail/ffknacoblceabnceedmmedgmelimpneg",
   liveLabel: "Web Store",
   liveCta: "Add to Chrome",
